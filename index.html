@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HydraChic — Tumbler Estetik & Custom Hampers</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#F7D6DC',
+            roseSoft: '#EBAAB8',
+            roseDeep: '#C96F86',
+            cream: '#FFF9F5',
+            sage: '#8FA89B',
+            sageLight: '#E8F0EC',
+            cocoa: '#4A3A3D'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-cream text-cocoa font-sans antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-blush/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2 font-serif font-bold text-xl text-roseDeep">
+        <i class="fa-solid fa-bottle-water"></i>
+        <span id="navBrandName">HydraChic</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-cocoa/80">
+        <a href="#keunggulan" class="hover:text-roseDeep transition">Keunggulan</a>
+        <a href="#katalog" class="hover:text-roseDeep transition">Katalog</a>
+        <a href="#kualitas" class="hover:text-roseDeep transition">Kualitas</a>
+        <a href="#testimoni" class="hover:text-roseDeep transition">Testimoni</a>
+        <a href="#kontak" class="hover:text-roseDeep transition">Kontak</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <button onclick="openCartModal()" class="relative p-2.5 rounded-full bg-blush/50 hover:bg-blush text-roseDeep transition" aria-label="Buka Keranjang">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span id="cartBadge" class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-roseDeep text-white text-[11px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <a href="#katalog" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-full bg-roseDeep text-white text-sm font-semibold hover:opacity-90 transition shadow-sm">
+          Pesan Sekarang
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative overflow-hidden py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sageLight text-sage text-xs font-semibold tracking-wide uppercase">
+          <i class="fa-solid fa-sparkles"></i> Aesthetic Pastel Tumbler & Hampers
+        </span>
+        <h1 id="heroTitle" class="font-serif text-3xl sm:text-5xl font-bold leading-tight text-cocoa">
+          Tumbler Estetik & Custom Hampers untuk Temani Hari Produktifmu
+        </h1>
+        <p id="heroSubtitle" class="text-base sm:text-lg text-cocoa/75 leading-relaxed">
+          Solusi souvenir, hampers kustom, dan tumbler harian bernuansa pastel di Palembang.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#katalog" class="px-6 py-3 rounded-full bg-roseDeep text-white font-semibold text-sm shadow-md hover:opacity-90 transition">
+            Lihat Katalog
+          </a>
+          <a id="heroWaBtn" href="https://wa.me/6283897788453" target="_blank" rel="noopener" class="px-6 py-3 rounded-full bg-white border border-roseSoft text-roseDeep font-semibold text-sm hover:bg-blush/30 transition inline-flex items-center gap-2">
+            <i class="fa-brands fa-whatsapp text-lg"></i> Konsultasi WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="relative">
+        <div class="aspect-[16/10] rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-blush/30">
+          <img id="heroImage" src="https://lh3.googleusercontent.com/d/1WD5wtsUmhf6annfnZHjxTq-oZNztfZcV" alt="HydraChic Hero Banner" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Keunggulan Kami -->
+  <section id="keunggulan" class="py-16 bg-white/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-2">Keunggulan Kami</p>
+        <h2 class="font-serif text-3xl font-bold">Mengapa Memilih HydraChic?</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-cream border border-blush/60 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-blush/60 text-roseDeep flex items-center justify-center text-xl">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Desain Pastel Estetik</h3>
+          <p class="text-sm text-cocoa/70">Nuansa warna pastel lembut yang manis, kekinian, dan cocok untuk kado maupun OOTD harian.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cream border border-blush/60 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-sageLight text-sage flex items-center justify-center text-xl">
+            <i class="fa-solid fa-shield-heart"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Bahan Aman & Fungsional</h3>
+          <p class="text-sm text-cocoa/70">Pilihan material BPA-free dan stainless steel thermal yang aman, praktis, dan tahan lama.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cream border border-blush/60 shadow-sm text-center space-y-3">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-blush/60 text-roseDeep flex items-center justify-center text-xl">
+            <i class="fa-solid fa-gift"></i>
+          </div>
+          <h3 class="font-semibold text-lg">Custom Bulk Terjangkau</h3>
+          <p class="text-sm text-cocoa/70">Paket hampers & souvenir fleksibel mulai Rp30.000 lengkap dengan pita satin dan kartu ucapan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog Produk -->
+  <section id="katalog" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-2">Katalog & Hampers</p>
+          <h2 class="font-serif text-3xl font-bold">Pilihan Paket & Tumbler Favorit</h2>
+        </div>
+        <div id="categoryFilters" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Kualitas & Spesifikasi -->
+  <section id="kualitas" class="py-16 bg-white/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-2">Transparansi Kualitas</p>
+        <h2 class="font-serif text-3xl font-bold">Spesifikasi & Layanan Kustom</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="flex gap-4 p-5 rounded-2xl bg-cream border border-blush/60">
+          <i class="fa-solid fa-leaf text-2xl text-sage mt-1"></i>
+          <div>
+            <h3 class="font-semibold">BPA-Free & Food Grade</h3>
+            <p class="text-sm text-cocoa/70 mt-1">Setiap produk dirancang aman untuk minuman sehari-hari dan nyaman dibawa bepergian.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 p-5 rounded-2xl bg-cream border border-blush/60">
+          <i class="fa-solid fa-pen-nib text-2xl text-roseDeep mt-1"></i>
+          <div>
+            <h3 class="font-semibold">Bebas Kustom Kartu & Tag</h3>
+            <p class="text-sm text-cocoa/70 mt-1">Sesuaikan tema ucapan, nama acara, atau logo komunitas/kantor untuk pesanan bulk.</p>
+          </div>
+        </div>
+        <div class="flex gap-4 p-5 rounded-2xl bg-cream border border-blush/60">
+          <i class="fa-solid fa-box-open text-2xl text-sage mt-1"></i>
+          <div>
+            <h3 class="font-semibold">Packaging Rapi & Estetik</h3>
+            <p class="text-sm text-cocoa/70 mt-1">Tersedia kraft window box, drawer box, hingga luxury gift box berbalut pita satin.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimoni -->
+  <section id="testimoni" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-2">Testimoni Pelanggan</p>
+        <h2 class="font-serif text-3xl font-bold">Apa Kata Mereka?</h2>
+      </div>
+      <div id="testimonialGrid" class="grid md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- Cara Order & Toko -->
+  <section id="kontak" class="py-16 bg-white/80 border-t border-blush/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-roseDeep mb-2">Cara Order & Lokasi</p>
+          <h2 class="font-serif text-3xl font-bold">Pesan Mudah & Cepat</h2>
+        </div>
+        <ol class="space-y-3 text-sm text-cocoa/80">
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-roseDeep text-white text-xs font-bold flex items-center justify-center">1</span>
+            <span>Pilih paket hampers atau koleksi tumbler favorit lalu tambahkan ke keranjang.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-roseDeep text-white text-xs font-bold flex items-center justify-center">2</span>
+            <span>Klik tombol <strong>Checkout WhatsApp</strong> untuk mengirim daftar pesanan otomatis.</span>
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="w-6 h-6 shrink-0 rounded-full bg-roseDeep text-white text-xs font-bold flex items-center justify-center">3</span>
+            <span>Konfirmasi detail kustomisasi (kartu/tag/pita), pembayaran, dan pengiriman.</span>
+          </li>
+        </ol>
+        <div class="p-5 rounded-2xl bg-cream border border-blush/70 space-y-2 text-sm">
+          <p><i class="fa-solid fa-location-dot text-roseDeep w-5"></i> <span id="storeAddress">Bukit Besar, Palembang, Sumatera Selatan</span></p>
+          <p><i class="fa-solid fa-clock text-sage w-5"></i> <span id="storeHours">Senin–Sabtu, 09.00–20.00 WIB</span></p>
+          <p><i class="fa-brands fa-instagram text-roseDeep w-5"></i> @hydra.chic &bull; @hydrachic.go</p>
+        </div>
+        <a id="footerWaBtn" href="https://wa.me/6283897788453" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition shadow-sm">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Hubungi Admin WhatsApp
+        </a>
+      </div>
+
+      <div class="aspect-[16/10] rounded-3xl overflow-hidden shadow-lg border-4 border-white bg-blush/30">
+        <img id="storeImage" src="https://lh3.googleusercontent.com/d/1TkEyuHPz6FR_sJPDR5FDrnXgk6IDBg2D" alt="Toko HydraChic Palembang" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 bg-cocoa text-cream/85 text-center text-sm">
+    <p>&copy; <span id="year"></span> <strong class="text-white">HydraChic</strong> &bull; Tumbler Estetik & Custom Hampers Palembang</p>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a id="floatingWaBtn" href="https://wa.me/6283897788453" target="_blank" rel="noopener" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-green-500 text-white shadow-xl flex items-center justify-center text-2xl hover:bg-green-600 transition" aria-label="Chat WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+  </a>
+
+  <!-- Modal Detail Produk -->
+  <div id="detailModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="relative aspect-[4/3] bg-blush/20">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+        <button onclick="closeDetailModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-cocoa flex items-center justify-center hover:bg-white shadow">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-3">
+        <span id="modalCategory" class="inline-block px-3 py-1 rounded-full bg-blush/50 text-roseDeep text-xs font-semibold"></span>
+        <h3 id="modalTitle" class="font-serif text-2xl font-bold"></h3>
+        <p id="modalPrice" class="text-lg font-bold text-roseDeep"></p>
+        <p id="modalDesc" class="text-sm text-cocoa/80"></p>
+        <div class="text-xs bg-cream border border-blush/60 rounded-xl p-3 space-y-1">
+          <p><strong>Keunggulan:</strong> <span id="modalAdvantage"></span></p>
+          <p><strong>Spesifikasi:</strong> <span id="modalSpec"></span></p>
+        </div>
+        <button id="modalAddBtn" class="w-full py-3 rounded-full bg-roseDeep text-white font-semibold text-sm hover:opacity-90 transition">
+          <i class="fa-solid fa-cart-plus mr-2"></i>Tambah ke Keranjang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Keranjang -->
+  <div id="cartModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl flex flex-col max-h-[85vh]">
+      <div class="flex items-center justify-between border-b border-blush/60 pb-3 mb-4">
+        <h3 class="font-serif text-xl font-bold">Keranjang Pesanan</h3>
+        <button onclick="closeCartModal()" class="w-8 h-8 rounded-full hover:bg-blush/40 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="cartItems" class="flex-1 overflow-y-auto space-y-3 mb-4"></div>
+      <div class="border-t border-blush/60 pt-4 space-y-3">
+        <div class="flex justify-between font-bold text-base">
+          <span>Estimasi Total</span>
+          <span id="cartTotal" class="text-roseDeep">Rp0</span>
+        </div>
+        <button onclick="checkoutWhatsApp()" class="w-full py-3 rounded-full bg-green-600 text-white font-semibold text-sm hover:bg-green-700 transition inline-flex items-center justify-center gap-2">
+          <i class="fa-brands fa-whatsapp text-lg"></i> Checkout via WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Ganti URL di bawah ini dengan URL Web App hasil deploy Google Apps Script kamu
+    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbyASJk-wOIQvBuR6G4z9bHPFFBwOQlVgpjPaazI01LOEWshglQ-aOgWtXt2Se-JmekefQ/exec';
+
+    // Fallback data lengkap dari Database Website HydraChic
+    const FALLBACK_DATA = {
+      config: {
+        Brand_Name: 'HydraChic',
+        Hero_Title: 'Tumbler Estetik & Custom Hampers untuk Temani Hari Produktifmu',
+        Hero_Subtitle: 'Solusi souvenir, hampers kustom, dan tumbler harian bernuansa pastel di Palembang',
+        Hero_Image_URL: 'https://lh3.googleusercontent.com/d/1WD5wtsUmhf6annfnZHjxTq-oZNztfZcV',
+        Store_Image_URL: 'https://lh3.googleusercontent.com/d/1TkEyuHPz6FR_sJPDR5FDrnXgk6IDBg2D',
+        WhatsApp: '6283897788453',
+        Alamat: 'Bukit Besar, Palembang, Sumatera Selatan',
+        Jam_Operasional: 'Senin–Sabtu, 09.00–20.00 WIB'
+      },
+      katalog: [
+        {
+          ID: 'HC-01',
+          Kategori: 'Bulk Package',
+          Nama_Produk: 'Paket Eco-Lite',
+          Harga: 'Rp30.000',
+          Deskripsi: 'Paket souvenir ekonomis dengan tumbler 500 ml BPA-free',
+          Keunggulan: 'Harga hemat, box jendela pita satin',
+          Spesifikasi_Detail: 'Tumbler 500 ml, kraft window box, thank you tag, custom greeting card',
+          Image_URL: 'https://lh3.googleusercontent.com/d/18Vi1yB5HMxUi1LOpDZdXtffZiJDQjZ_7',
+          Status: 'Aktif'
+        },
+        {
+          ID: 'HC-02',
+          Kategori: 'Bulk Package',
+          Nama_Produk: 'Paket Daily Chic',
+          Harga: 'Rp65.000',
+          Deskripsi: 'Paket hampers harian dengan gelas kaca ribbed estetik',
+          Keunggulan: 'Praktis, aksesoris lengkap',
+          Spesifikasi_Detail: 'Gelas kaca ribbed + straw, silicone sleeve, keychain, sticker pack, box pita',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1mfaJHhlne0LYNJW2bQXG2ofOS5BfFza_',
+          Status: 'Aktif'
+        },
+        {
+          ID: 'HC-03',
+          Kategori: 'Bulk Package',
+          Nama_Produk: 'Paket Premium Thermal',
+          Harga: 'Rp80.000',
+          Deskripsi: 'Paket hampers premium dengan stainless steel thermal',
+          Keunggulan: 'Tahan suhu, tampil mewah',
+          Spesifikasi_Detail: 'Stainless steel thermal, aksesori lengkap, gift box elegan',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1TSODUEfmeU3WL_xBzfuCdv5EENxemVLz',
+          Status: 'Aktif'
+        },
+        {
+          ID: 'HC-04',
+          Kategori: 'Reguler',
+          Nama_Produk: 'Koleksi Tumbler Reguler',
+          Harga: 'Rp0',
+          Deskripsi: 'Gingham Series, Bloom Series, Little Meow Series, Thermal, Infuser & Collapsible',
+          Keunggulan: 'Banyak pilihan motif pastel',
+          Spesifikasi_Detail: 'Kapasitas bervariasi, cocok untuk pemakaian harian & kado',
+          Image_URL: 'https://lh3.googleusercontent.com/d/1M4OlqMhgv4qSZ-nh8Vk-v0BZH0Ca_x0n',
+          Status: 'Aktif'
+        }
+      ],
+      testimoni: [
+        { ID: 'T-01', Nama: 'Nabila Putri', Peran: 'Panitia Seminar Kampus', Ulasan: 'Paket Eco-Lite rapi banget, pita dan kartu ucapannya bikin souvenir kelihatan mahal.', Rating: '5' },
+        { ID: 'T-02', Nama: 'Dimas Pratama', Peran: 'Admin Event Kantor', Ulasan: 'Pesan bulk untuk divisi selesai tepat waktu, komunikasi admin juga enak.', Rating: '5' },
+        { ID: 'T-03', Nama: 'Salsa Maharani', Peran: 'Mahasiswa Unsri / Polsri', Ulasan: 'Warna pastelnya lembut dan nggak pasaran, pas buat kado maupun dipakai kuliah.', Rating: '5' }
+      ]
+    };
+
+    let state = {
+      config: FALLBACK_DATA.config,
+      katalog: FALLBACK_DATA.katalog,
+      testimoni: FALLBACK_DATA.testimoni,
+      activeCategory: 'Semua',
+      cart: []
+    };
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function parsePrice(val) {
+      const digits = String(val || '0').replace(/[^\d]/g, '');
+      return digits ? parseInt(digits, 10) : 0;
+    }
+
+    function formatRupiah(num) {
+      if (!num || num === 0) return 'Tanya Harga';
+      return 'Rp' + Number(num).toLocaleString('id-ID');
+    }
+
+    function cleanWa(wa) {
+      return String(wa || '6283897788453').replace(/[^\d]/g, '');
+    }
+
+    function renderConfig() {
+      const c = state.config;
+      const waLink = `https://wa.me/${cleanWa(c.WhatsApp)}`;
+      if (c.Brand_Name) document.getElementById('navBrandName').textContent = c.Brand_Name;
+      if (c.Hero_Title) document.getElementById('heroTitle').textContent = c.Hero_Title;
+      if (c.Hero_Subtitle) document.getElementById('heroSubtitle').textContent = c.Hero_Subtitle;
+      if (c.Hero_Image_URL) document.getElementById('heroImage').src = c.Hero_Image_URL;
+      if (c.Store_Image_URL) document.getElementById('storeImage').src = c.Store_Image_URL;
+      if (c.Alamat) document.getElementById('storeAddress').textContent = c.Alamat;
+      if (c.Jam_Operasional) document.getElementById('storeHours').textContent = c.Jam_Operasional;
+      document.getElementById('heroWaBtn').href = waLink;
+      document.getElementById('footerWaBtn').href = waLink;
+      document.getElementById('floatingWaBtn').href = waLink;
+    }
+
+    function renderFilters() {
+      const categories = ['Semua', ...new Set(state.katalog.map(p => p.Kategori).filter(Boolean))];
+      const el = document.getElementById('categoryFilters');
+      el.innerHTML = categories.map(cat => {
+        const active = cat === state.activeCategory;
+        return `<button onclick="setCategory('${cat.replace(/'/g, "\\'")}')" class="px-4 py-2 rounded-full text-xs font-semibold transition ${active ? 'bg-roseDeep text-white shadow-sm' : 'bg-white border border-blush text-cocoa hover:bg-blush/40'}">${cat}</button>`;
+      }).join('');
+    }
+
+    function setCategory(cat) {
+      state.activeCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = state.activeCategory === 'Semua'
+        ? state.katalog
+        : state.katalog.filter(p => p.Kategori === state.activeCategory);
+
+      const el = document.getElementById('productGrid');
+      el.innerHTML = list.map(p => {
+        const priceNum = parsePrice(p.Harga);
+        const priceLabel = formatRupiah(priceNum);
+        return `
+          <div class="bg-white rounded-3xl overflow-hidden border border-blush/60 shadow-sm flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden bg-blush/20">
+              <img src="${p.Image_URL}" alt="${p.Nama_Produk}" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <span class="text-[11px] font-semibold uppercase tracking-wide text-sage mb-1">${p.Kategori}</span>
+              <h3 class="font-serif font-bold text-lg leading-snug">${p.Nama_Produk}</h3>
+              <p class="text-roseDeep font-bold text-base mt-1">${priceLabel}</p>
+              <p class="text-xs text-cocoa/70 mt-2 line-clamp-2 flex-1">${p.Deskripsi}</p>
+              <div class="grid grid-cols-2 gap-2 mt-4">
+                <button onclick="openDetailModal('${p.ID}')" class="py-2 rounded-full border border-roseSoft text-roseDeep text-xs font-semibold hover:bg-blush/30 transition">Detail</button>
+                <button onclick="addToCart('${p.ID}')" class="py-2 rounded-full bg-roseDeep text-white text-xs font-semibold hover:opacity-90 transition">+ Keranjang</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderTestimonials() {
+      const el = document.getElementById('testimonialGrid');
+      el.innerHTML = state.testimoni.map(t => {
+        const stars = Number(t.Rating) || 5;
+        return `
+          <div class="p-6 rounded-2xl bg-white border border-blush/60 shadow-sm space-y-3">
+            <div class="text-amber-400 text-sm">${'<i class="fa-solid fa-star"></i> '.repeat(stars)}</div>
+            <p class="text-sm text-cocoa/80 italic">"${t.Ulasan}"</p>
+            <div class="pt-2 border-t border-blush/40">
+              <p class="font-semibold text-sm">${t.Nama}</p>
+              <p class="text-xs text-cocoa/60">${t.Peran}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetailModal(id) {
+      const p = state.katalog.find(item => item.ID === id);
+      if (!p) return;
+      document.getElementById('modalImg').src = p.Image_URL;
+      document.getElementById('modalCategory').textContent = p.Kategori;
+      document.getElementById('modalTitle').textContent = p.Nama_Produk;
+      document.getElementById('modalPrice').textContent = formatRupiah(parsePrice(p.Harga));
+      document.getElementById('modalDesc').textContent = p.Deskripsi;
+      document.getElementById('modalAdvantage').textContent = p.Keunggulan || '-';
+      document.getElementById('modalSpec').textContent = p.Spesifikasi_Detail || '-';
+      document.getElementById('modalAddBtn').onclick = () => {
+        addToCart(p.ID);
+        closeDetailModal();
+      };
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    function addToCart(id) {
+      const p = state.katalog.find(item => item.ID === id);
+      if (!p) return;
+      const existing = state.cart.find(item => item.ID === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ ...p, priceNum: parsePrice(p.Harga), qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = state.cart.find(i => i.ID === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.cart = state.cart.filter(i => i.ID !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = state.cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = state.cart.reduce((sum, i) => sum + i.priceNum * i.qty, 0);
+      document.getElementById('cartBadge').textContent = count;
+      document.getElementById('cartTotal').textContent = 'Rp' + total.toLocaleString('id-ID');
+
+      const el = document.getElementById('cartItems');
+      if (state.cart.length === 0) {
+        el.innerHTML = '<p class="text-sm text-center text-cocoa/60 py-8">Keranjang masih kosong.</p>';
+        return;
+      }
+
+      el.innerHTML = state.cart.map(item => `
+        <div class="flex items-center gap-3 p-3 rounded-2xl bg-cream border border-blush/50">
+          <img src="${item.Image_URL}" alt="${item.Nama_Produk}" class="w-14 h-14 rounded-xl object-cover" />
+          <div class="flex-1 min-w-0">
+            <p class="font-semibold text-sm truncate">${item.Nama_Produk}</p>
+            <p class="text-xs text-roseDeep font-semibold">${formatRupiah(item.priceNum)}</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="changeQty('${item.ID}', -1)" class="w-6 h-6 rounded-full bg-blush/60 text-cocoa text-xs font-bold">-</button>
+            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+            <button onclick="changeQty('${item.ID}', 1)" class="w-6 h-6 rounded-full bg-roseDeep text-white text-xs font-bold">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCartModal() {
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function checkoutWhatsApp() {
+      if (state.cart.length === 0) {
+        alert('Keranjang masih kosong. Pilih produk dulu ya!');
+        return;
+      }
+      const total = state.cart.reduce((sum, i) => sum + i.priceNum * i.qty, 0);
+      const lines = state.cart.map(i => `• ${i.Nama_Produk} x${i.qty} (${formatRupiah(i.priceNum * i.qty)})`).join('\n');
+      const msg = `Halo HydraChic! Saya mau pesan:\n\n${lines}\n\nEstimasi Total: Rp${total.toLocaleString('id-ID')}\nMohon info ketersediaan dan detail kustomisasinya ya.`;
+      const wa = cleanWa(state.config.WhatsApp);
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    async function loadLiveData() {
+      if (!GAS_WEB_APP_URL) return;
+      try {
+        const res = await fetch(GAS_WEB_APP_URL);
+        const json = await res.json();
+        if (json.status === 'success') {
+          if (json.config && Object.keys(json.config).length > 0) state.config = { ...state.config, ...json.config };
+          if (Array.isArray(json.katalog) && json.katalog.length > 0) state.katalog = json.katalog;
+          if (Array.isArray(json.testimoni) && json.testimoni.length > 0) state.testimoni = json.testimoni;
+          renderConfig();
+          renderFilters();
+          renderProducts();
+          renderTestimonials();
+        }
+      } catch (err) {
+        console.warn('Menggunakan fallback data HydraChic:', err);
+      }
+    }
+
+    // Inisialisasi awal
+    renderConfig();
+    renderFilters();
+    renderProducts();
+    renderTestimonials();
+    updateCartUI();
+    loadLiveData();
+  </script>
+</body>
+</html>
